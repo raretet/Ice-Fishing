@@ -110,8 +110,6 @@ struct SettingsScreen: View {
                 step: 1,
                 suffix: "s"
             )
-            
-            CustomToggle(title: "Auto Difficulty Scaling", isOn: $settings.autoDifficultyScaling)
         }
     }
     
@@ -155,10 +153,6 @@ struct SettingsScreen: View {
                 }
             }
             .padding(.vertical, 8)
-            
-            CustomToggle(title: "Bonus for No Skips", isOn: $settings.bonusForNoSkips)
-            
-            CustomToggle(title: "Penalties", isOn: $settings.penalties)
         }
     }
     
@@ -202,59 +196,6 @@ struct SettingsSection<Content: View>: View {
             }
         }
         .padding(.horizontal, 20)
-    }
-}
-
-struct IceIntensityButton: View {
-    let level: IceLevel
-    @Binding var isSelected: Bool
-    
-    var body: some View {
-        Button(action: {
-            isSelected = true
-        }) {
-            HStack(spacing: 8) {
-                Image(level.iconName)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 20, height: 20)
-                
-                Text(level.displayName)
-                    .font(.system(size: 14, weight: .medium, design: .rounded))
-            }
-            .foregroundColor(isSelected ? AppTheme.textColor : AppTheme.secondaryTextColor)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .background(isSelected ? AppTheme.primaryColor : AppTheme.secondaryBackgroundColor)
-            .cornerRadius(12)
-            .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(isSelected ? AppTheme.primaryColor : Color.clear, lineWidth: 2)
-            )
-        }
-    }
-}
-
-struct ScoringTypeButton: View {
-    let type: ScoringType
-    @Binding var isSelected: Bool
-    
-    var body: some View {
-        Button(action: {
-            isSelected = true
-        }) {
-            Text(type.rawValue)
-                .font(.system(size: 14, weight: .medium, design: .rounded))
-                .foregroundColor(isSelected ? AppTheme.textColor : AppTheme.secondaryTextColor)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
-                .background(isSelected ? AppTheme.primaryColor : AppTheme.secondaryBackgroundColor)
-                .cornerRadius(12)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(isSelected ? AppTheme.primaryColor : Color.clear, lineWidth: 2)
-                )
-        }
     }
 }
 

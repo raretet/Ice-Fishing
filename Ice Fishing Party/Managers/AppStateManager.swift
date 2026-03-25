@@ -7,15 +7,21 @@ class AppStateManager: ObservableObject {
     @Published var gameState = GameState()
     @Published var settings = GameSettings() {
         didSet {
+            subscribeToSettingsMutations()
             saveSettings()
         }
     }
     @Published var safetyAccepted = false
     
     private let settingsKey = "game_settings"
+    private var settingsObserver: AnyCancellable?
     
     init() {
-        loadSettings()
+        if let data = UserDefaults.standard.data(forKey: settingsKey),
+           let decoded = try? JSONDecoder().decode(GameSettings.self, from: data) {
+            settings = decoded
+        }
+        subscribeToSettingsMutations()
     }
     
     enum AppScreen {
@@ -43,10 +49,12 @@ class AppStateManager: ObservableObject {
         }
     }
     
-    private func loadSettings() {
-        if let data = UserDefaults.standard.data(forKey: settingsKey),
-           let decoded = try? JSONDecoder().decode(GameSettings.self, from: data) {
-            settings = decoded
+    private func subscribeToSettingsMutations() {
+        settingsObserver?.cancel()
+        settingsObserver = settings.objectWillChange.sink { [weak self] _ in
+            DispatchQueue.main.async {
+                self?.saveSettings()
+            }
         }
     }
 }
